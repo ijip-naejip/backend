@@ -1,0 +1,23 @@
+# 빌드 결과물
+build/
+.gradle/
+*.jar
+*.war
+
+# IDE 설정
+.idea/
+*.iml
+.vscode/
+
+# Git
+.git/
+.gitignore
+
+# 문서
+*.md
+docs/
+
+# 기타
+.dockerignore
+Dockerfile
+docker-compose.yml
