@@ -12,7 +12,7 @@ import java.util.List;
 public interface DongCodeMapper {
 
     @Select("""
-            SELECT DISTINCT dong_code, sido_name, latitude, longitude, avg_price
+            SELECT DISTINCT dong_code, sido_name, NULL AS gugun_name, NULL AS dong_name, latitude, longitude, avg_price
             FROM dongcodes
             WHERE sido_name IS NOT NULL AND gugun_name IS NULL
             ORDER BY sido_name
@@ -21,7 +21,7 @@ public interface DongCodeMapper {
     List<DongCodeResponse> selectAllSido();
 
     @Select("""
-            SELECT DISTINCT dong_code, sido_name, gugun_name, latitude, longitude, avg_price
+            SELECT DISTINCT dong_code, sido_name, gugun_name, NULL AS dong_name, latitude, longitude, avg_price
             FROM dongcodes
             WHERE sido_name = #{sidoName}
               AND gugun_name IS NOT NULL AND dong_name IS NULL
