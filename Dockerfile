@@ -1,24 +1,23 @@
-FROM eclipse-temurin:17-jdk-alpine
-
+# 1. 빌드 단계 (Builder)
+FROM eclipse-temurin:17-jdk-jammy AS builder
 WORKDIR /app
 
-# Gradle 관련 파일 복사
-COPY gradlew .
-COPY gradle/ gradle/
-COPY build.gradle .
-COPY settings.gradle .
+# 소스코드 복사
+COPY . .
 
-# Gradle wrapper 실행 권한
-RUN chmod +x gradlew
+# gradlew 실행 권한 부여 및 빌드 (jar 파일 생성)
+RUN chmod +x ./gradlew
+RUN ./gradlew clean bootJar
 
-# 의존성 다운로드 (캐시 활용)
-RUN ./gradlew dependencies || true
+# 2. 실행 단계 (Runtime)
+FROM eclipse-temurin:17-jre-jammy
+WORKDIR /app
 
-# 소스 코드 복사
-COPY src/ src/
+# 빌드된 jar 파일만 가져오기
+COPY --from=builder /app/build/libs/*SNAPSHOT.jar app.jar
 
-# 빌드
-RUN ./gradlew clean build -x test
+# 8080 포트 노출
+EXPOSE 8080
 
-# 실행
-CMD ["java", "-jar", "build/libs/home-0.0.1-SNAPSHOT.jar"]
+# 애플리케이션 실행
+ENTRYPOINT ["java", "-jar", "app.jar"]
