@@ -102,6 +102,30 @@ k6 기반 부하 테스트 스크립트와 가이드는 다음 문서를 참고�
 k6 run k6-single-api-test.js
 ```
 
+## 커밋 컨벤션
+
+형식: `<이모지> <type>[(<scope>)]: <설명 (한국어)>`
+
+| type | 이모지 | 설명 |
+|------|--------|------|
+| `feat` | ✨ | 새 기능 추가 |
+| `fix` | 🐛 | 버그 수정 |
+| `refactor` | ♻️ | 기능 변화 없는 코드 구조 개선 |
+| `chore` | 🔧 | 빌드·설정·의존성·gitignore 등 기타 작업 |
+| `docs` | 📝 | 문서 변경 |
+| `test` | ✅ | 테스트 추가·수정 |
+| `arch` | 🏗️ | 아키텍처 변경 (스키마, 인프라) |
+| `perf` | 🚀 | 성능 개선 |
+
+예시:
+
+```
+✨ feat(auth): Google OAuth2 로그인 기능 추가
+🐛 fix(mapper): DongCodeMapper resultMap 컬럼 누락 수정
+📝 docs(api): Swagger 주석 추가 및 태그 표준화
+🔧 chore(config): .gitignore에 k6 산출물 추가
+```
+
 ## 관련 문서
 
 - [AI_REPORT_FEATURE.md](AI_REPORT_FEATURE.md) - AI 리포트 기능 설명

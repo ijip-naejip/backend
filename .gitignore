@@ -47,3 +47,7 @@ src/main/resources/application-secret.properties
 .env
 .env.local
 .env.*.local
+
+### k6 test output ###
+summary.json
+*.k6.json
