@@ -17,7 +17,7 @@
                 COALESCE(dc.dong_name, '')
             ) AS address,
             uh.pyung AS pyung,
-            hi.avg_price AS dealAmount,
+            hi.repr_price AS dealAmount,
             hi.latitude AS latitude,
             hi.longitude AS longitude,
             hi.build_year AS buildYear,
