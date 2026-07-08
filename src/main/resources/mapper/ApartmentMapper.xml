@@ -22,7 +22,7 @@
                     ELSE ''
                 END
             ) AS address,
-            hi.avg_price AS avgPrice,
+            hi.repr_price AS avgPrice,
             hi.build_year AS buildYear,
             hi.latitude AS latitude,
             hi.longitude AS longitude
@@ -33,7 +33,7 @@
 
     <!-- 특정 평형의 평균 가격 조회 -->
     <select id="findAvgPriceByPyung" resultType="int">
-        SELECT avg_price
+        SELECT repr_price
         FROM apt_pyung_stats
         WHERE apt_seq = #{aptSeq}
           AND pyung = #{pyung}
@@ -127,7 +127,7 @@
                     ELSE ''
                 END
             ) AS address,
-            hi.avg_price AS avgPrice,
+            hi.repr_price AS avgPrice,
             hi.build_year AS buildYear,
             hi.latitude AS latitude,
             hi.longitude AS longitude,
@@ -150,10 +150,10 @@
             </foreach>
         )
         <if test="minPrice != null">
-            AND hi.avg_price >= #{minPrice}
+            AND hi.repr_price >= #{minPrice}
         </if>
         <if test="maxPrice != null">
-            AND hi.avg_price &lt;= #{maxPrice}
+            AND hi.repr_price &lt;= #{maxPrice}
         </if>
         <if test="minPyung != null or maxPyung != null">
             AND EXISTS (
@@ -167,7 +167,7 @@
                 </if>
             )
         </if>
-        ORDER BY relevance DESC, hi.avg_price ASC
+        ORDER BY relevance DESC, hi.repr_price ASC
         LIMIT 30
     </select>
 
@@ -189,7 +189,7 @@
                     ELSE ''
                 END
             ) AS address,
-            hi.avg_price AS avgPrice,
+            hi.repr_price AS avgPrice,
             hi.build_year AS buildYear,
             hi.latitude AS latitude,
             hi.longitude AS longitude
@@ -201,7 +201,7 @@
                 hi.apt_nm LIKE CONCAT('%', #{name}, '%')
             </foreach>
         )
-        ORDER BY hi.avg_price DESC
+        ORDER BY hi.repr_price DESC
         LIMIT 10
     </select>
 </mapper>

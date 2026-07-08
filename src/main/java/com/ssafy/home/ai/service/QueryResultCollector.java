@@ -66,7 +66,7 @@ public class QueryResultCollector {
                     .aptDong(getString(data, "apt_dong"))
                     .latitude(getDouble(data, "latitude"))
                     .longitude(getDouble(data, "longitude"))
-                    .avgPrice(getInteger(data, "avg_price"))
+                    .avgPrice(getInteger(data, "repr_price"))
                     .primaryPyung(getInteger(data, "pyung"))
                     .build();
         } catch (Exception e) {

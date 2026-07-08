@@ -14,13 +14,13 @@
             <arg column="dong_name" javaType="String"/>
             <arg column="latitude" javaType="Double"/>
             <arg column="longitude" javaType="Double"/>
-            <arg column="avg_price" javaType="Integer"/>
+            <arg column="repr_price" javaType="Integer"/>
         </constructor>
     </resultMap>
 
     <!-- 지역명 토큰으로 검색 (시/도/구/군/동 모든 레벨) -->
     <select id="searchByRegionToken" resultMap="dongCodeResultMap">
-        SELECT dong_code, sido_name, gugun_name, dong_name, latitude, longitude, avg_price
+        SELECT dong_code, sido_name, gugun_name, dong_name, latitude, longitude, repr_price
         FROM dongcodes
         WHERE sido_name LIKE CONCAT('%', #{token}, '%')
            OR gugun_name LIKE CONCAT('%', #{token}, '%')

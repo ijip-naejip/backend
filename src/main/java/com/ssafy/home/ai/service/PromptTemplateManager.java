@@ -45,7 +45,7 @@ public class PromptTemplateManager {
 
             Table `apt_pyung_stats` (aggregated stats per apartment per size):
             - apt_seq, pyung (PK)
-            - avg_price: average price in 만원
+            - repr_price: average price in 만원
             - deal_count: number of deals
             - is_representative: 1 if this size is representative for the apartment
             - **CRITICAL**: When selecting apartment data, ALWAYS use `WHERE is_representative = 1` to ensure only ONE representative size per apartment is returned
@@ -66,7 +66,7 @@ public class PromptTemplateManager {
 
             **Query 2: Sample Apartment Detail Query**
             - Purpose: Get 3-5 specific apartment examples that relate to the statistics
-            - Must include: apt_seq, apt_nm, dong_code, sido_name, gugun_name, dong_name, latitude, longitude, avg_price, pyung
+            - Must include: apt_seq, apt_nm, dong_code, sido_name, gugun_name, dong_name, latitude, longitude, repr_price, pyung
             - Use LIMIT 5 to restrict results
             - **CRITICAL**: ALWAYS filter by `s.is_representative = 1` to return only ONE representative size per apartment
             - Examples:
@@ -76,7 +76,7 @@ public class PromptTemplateManager {
             - Required JOIN pattern:
               ```sql
               SELECT h.apt_seq, h.apt_nm, h.dong_code, d.sido_name, d.gugun_name, d.dong_name,
-                     h.latitude, h.longitude, s.avg_price, s.pyung
+                     h.latitude, h.longitude, s.repr_price, s.pyung
               FROM houseinfos h
               JOIN dongcodes d ON h.dong_code = d.dong_code
               LEFT JOIN apt_pyung_stats s ON h.apt_seq = s.apt_seq AND s.is_representative = 1
@@ -91,7 +91,7 @@ public class PromptTemplateManager {
             3. **Data Logic**:
                - `deal_amount` is in 만원 (10,000 KRW). Convert to 억원 by dividing by 10,000.
                - 'Recently' = last 365 days or latest available
-               - Use `avg_price` from apt_pyung_stats for quick price lookups
+               - Use `repr_price` from apt_pyung_stats for quick price lookups
                - **MANDATORY**: When querying apt_pyung_stats, ALWAYS add `is_representative = 1` in WHERE or JOIN condition
             4. **No guessing**: Query actual data, don't make assumptions
             5. **One apartment = One row**: Each apt_seq must appear only once in sample results (use is_representative = 1)

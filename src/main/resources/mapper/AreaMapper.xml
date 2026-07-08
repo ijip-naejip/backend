@@ -10,12 +10,12 @@
         WITH sido_price AS (
             SELECT
                 CONCAT(SUBSTRING(dc.dong_code, 1, 2), '00000000') AS region_code,
-                SUM(aps.avg_price) / NULLIF(SUM(aps.pyung), 0) AS avg_price_per_pyung,
-                AVG(aps.avg_price) AS avg_price
+                SUM(aps.repr_price) / NULLIF(SUM(aps.pyung), 0) AS repr_price_per_pyung,
+                AVG(aps.repr_price) AS repr_price
             FROM apt_pyung_stats aps
             INNER JOIN houseinfos hi ON aps.apt_seq = hi.apt_seq
             INNER JOIN dongcodes dc ON hi.dong_code = dc.dong_code
-            WHERE aps.avg_price IS NOT NULL
+            WHERE aps.repr_price IS NOT NULL
               AND aps.pyung IS NOT NULL
               AND aps.pyung != 0
               AND dc.latitude BETWEEN #{geo.minLat} AND #{geo.maxLat}
@@ -32,8 +32,8 @@
             NULL AS aptDong,
             sido.latitude,
             sido.longitude,
-            CAST(ROUND(sp.avg_price_per_pyung) AS SIGNED) AS pricePerPyung,
-            CAST(ROUND(sp.avg_price) AS SIGNED) as avgPrice,
+            CAST(ROUND(sp.repr_price_per_pyung) AS SIGNED) AS pricePerPyung,
+            CAST(ROUND(sp.repr_price) AS SIGNED) as avgPrice,
             NULL as primaryPyung
         FROM dongcodes sido
         LEFT JOIN sido_price sp ON sp.region_code = sido.dong_code
@@ -41,10 +41,10 @@
             AND sido.latitude BETWEEN #{geo.minLat} AND #{geo.maxLat}
             AND sido.longitude BETWEEN #{geo.minLng} AND #{geo.maxLng}
         <if test="price != null and price.minPrice != null">
-            AND sp.avg_price_per_pyung &gt;= #{price.minPrice}
+            AND sp.repr_price_per_pyung &gt;= #{price.minPrice}
         </if>
         <if test="price != null and price.maxPrice != null">
-            AND sp.avg_price_per_pyung &lt;= #{price.maxPrice}
+            AND sp.repr_price_per_pyung &lt;= #{price.maxPrice}
         </if>
         LIMIT 100
     </select>
@@ -54,11 +54,11 @@
         WITH gugun_price AS (
             SELECT
                 CONCAT(SUBSTRING(dc.dong_code, 1, 5), '00000') AS region_code,
-                SUM(aps.avg_price) / NULLIF(SUM(aps.pyung), 0) AS avg_price_per_pyung
+                SUM(aps.repr_price) / NULLIF(SUM(aps.pyung), 0) AS repr_price_per_pyung
             FROM apt_pyung_stats aps
             INNER JOIN houseinfos hi ON aps.apt_seq = hi.apt_seq
             INNER JOIN dongcodes dc ON hi.dong_code = dc.dong_code
-            WHERE aps.avg_price IS NOT NULL
+            WHERE aps.repr_price IS NOT NULL
               AND aps.pyung IS NOT NULL
               AND aps.pyung != 0
               AND dc.latitude BETWEEN #{geo.minLat} AND #{geo.maxLat}
@@ -75,8 +75,8 @@
             NULL AS aptDong,
             gugun.latitude,
             gugun.longitude,
-            CAST(ROUND(gp.avg_price_per_pyung) AS SIGNED) AS pricePerPyung,
-            gugun.avg_price as avgPrice,
+            CAST(ROUND(gp.repr_price_per_pyung) AS SIGNED) AS pricePerPyung,
+            gugun.repr_price as avgPrice,
             NULL as primaryPyung
         FROM dongcodes gugun
         LEFT JOIN gugun_price gp ON gp.region_code = gugun.dong_code
@@ -84,10 +84,10 @@
             AND gugun.latitude BETWEEN #{geo.minLat} AND #{geo.maxLat}
             AND gugun.longitude BETWEEN #{geo.minLng} AND #{geo.maxLng}
         <if test="price != null and price.minPrice != null">
-            AND gp.avg_price_per_pyung &gt;= #{price.minPrice}
+            AND gp.repr_price_per_pyung &gt;= #{price.minPrice}
         </if>
         <if test="price != null and price.maxPrice != null">
-            AND gp.avg_price_per_pyung &lt;= #{price.maxPrice}
+            AND gp.repr_price_per_pyung &lt;= #{price.maxPrice}
         </if>
         LIMIT 100
     </select>
@@ -97,11 +97,11 @@
         WITH dong_price AS (
             SELECT
                 dc.dong_code AS region_code,
-                SUM(aps.avg_price) / NULLIF(SUM(aps.pyung), 0) AS avg_price_per_pyung
+                SUM(aps.repr_price) / NULLIF(SUM(aps.pyung), 0) AS repr_price_per_pyung
             FROM apt_pyung_stats aps
             INNER JOIN houseinfos hi ON aps.apt_seq = hi.apt_seq
             INNER JOIN dongcodes dc ON hi.dong_code = dc.dong_code
-            WHERE aps.avg_price IS NOT NULL
+            WHERE aps.repr_price IS NOT NULL
               AND aps.pyung IS NOT NULL
               AND aps.pyung != 0
               AND dc.latitude BETWEEN #{geo.minLat} AND #{geo.maxLat}
@@ -118,8 +118,8 @@
             NULL AS aptDong,
             dong.latitude,
             dong.longitude,
-            CAST(ROUND(dp.avg_price_per_pyung) AS SIGNED) AS pricePerPyung,
-            dong.avg_price as avgPrice,
+            CAST(ROUND(dp.repr_price_per_pyung) AS SIGNED) AS pricePerPyung,
+            dong.repr_price as avgPrice,
             NULL as primaryPyung
         FROM dongcodes dong
         LEFT JOIN dong_price dp ON dp.region_code = dong.dong_code
@@ -127,10 +127,10 @@
             AND dong.latitude BETWEEN #{geo.minLat} AND #{geo.maxLat}
             AND dong.longitude BETWEEN #{geo.minLng} AND #{geo.maxLng}
         <if test="price != null and price.minPrice != null">
-            AND dp.avg_price_per_pyung &gt;= #{price.minPrice}
+            AND dp.repr_price_per_pyung &gt;= #{price.minPrice}
         </if>
         <if test="price != null and price.maxPrice != null">
-            AND dp.avg_price_per_pyung &lt;= #{price.maxPrice}
+            AND dp.repr_price_per_pyung &lt;= #{price.maxPrice}
         </if>
         LIMIT 100
     </select>
@@ -147,9 +147,9 @@
             NULL AS aptDong,
             rep.latitude AS latitude,
             rep.longitude AS longitude,
-            rep.avg_price AS avgPrice,
+            rep.repr_price AS avgPrice,
             rep.pyung AS primaryPyung,
-            CASE WHEN rep.pyung IS NOT NULL AND rep.pyung != 0 THEN CAST(ROUND(rep.avg_price / rep.pyung) AS SIGNED) ELSE NULL END AS pricePerPyung
+            CASE WHEN rep.pyung IS NOT NULL AND rep.pyung != 0 THEN CAST(ROUND(rep.repr_price / rep.pyung) AS SIGNED) ELSE NULL END AS pricePerPyung
         FROM dongcodes dc
         INNER JOIN (
             -- 좌표 범위 내 대표 평형 선택
@@ -160,7 +160,7 @@
                 latitude,
                 longitude,
                 pyung, -- 대표 평형
-                avg_price,
+                repr_price,
                 deal_count
             FROM (
                 SELECT
@@ -170,7 +170,7 @@
                     hi.latitude,
                     hi.longitude,
                     aps.pyung,
-                    aps.avg_price,
+                    aps.repr_price,
                     aps.deal_count,
                     ROW_NUMBER() OVER (PARTITION BY aps.apt_seq ORDER BY aps.deal_count DESC, aps.pyung ASC) AS rn
                 FROM apt_pyung_stats aps
@@ -187,10 +187,10 @@
                     AND aps.pyung &lt;= #{pyung.maxPyung}
                 </if>
                 <if test="price != null and price.minPrice != null">
-                    AND aps.avg_price &gt;= #{price.minPrice}
+                    AND aps.repr_price &gt;= #{price.minPrice}
                 </if>
                 <if test="price != null and price.maxPrice != null">
-                    AND aps.avg_price &lt;= #{price.maxPrice}
+                    AND aps.repr_price &lt;= #{price.maxPrice}
                 </if>
             ) ranked
             WHERE rn = 1
@@ -210,7 +210,7 @@
             rep.apt_dong AS aptDong,
             rep.latitude AS latitude,
             rep.longitude AS longitude,
-            rep.avg_price AS avgPrice,
+            rep.repr_price AS avgPrice,
             rep.pyung AS primaryPyung,
             NULL AS pricePerPyung
         FROM houseinfos hi
@@ -223,7 +223,7 @@
                 latitude,
                 longitude,
                 pyung, -- 대표 평형
-                avg_price,
+                repr_price,
                 deal_count
             FROM (
                 SELECT
@@ -232,7 +232,7 @@
                     ads.latitude,
                     ads.longitude,
                     adps.pyung,
-                    adps.avg_price,
+                    adps.repr_price,
                     adps.deal_count,
                     ROW_NUMBER() OVER (PARTITION BY ads.apt_seq, ads.apt_dong ORDER BY adps.deal_count DESC, pyung ASC) AS rn
                 FROM apt_dong_pyung_stats adps
@@ -250,10 +250,10 @@
                     AND adps.pyung &lt;= #{pyung.maxPyung}
                 </if>
                 <if test="price != null and price.minPrice != null">
-                    AND adps.avg_price &gt;= #{price.minPrice}
+                    AND adps.repr_price &gt;= #{price.minPrice}
                 </if>
                 <if test="price != null and price.maxPrice != null">
-                    AND adps.avg_price &lt;= #{price.maxPrice}
+                    AND adps.repr_price &lt;= #{price.maxPrice}
                 </if>
             ) ranked
             WHERE rn = 1
